@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asbon Reading Book</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Auth View -->
+        <div id="auth-view" class="view active-view">
+            <div class="auth-container">
+                <div class="brand">
+                    <i data-lucide="book-open"></i>
+                    <h1>Asbon Reading Book</h1>
+                </div>
+                <div class="auth-card">
+                    <div class="auth-tabs">
+                        <button class="tab active" onclick="switchAuthTab('login')">Login</button>
+                        <button class="tab" onclick="switchAuthTab('register')">Register</button>
+                    </div>
+                    <!-- Login Form -->
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label>Username</label>
+                            <input type="text" id="login-username" required />
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" required />
+                        </div>
+                        <button type="submit" class="primary-btn">Sign In</button>
+                    </form>
+                    <!-- Register Form -->
+                    <form id="register-form" style="display: none;">
+                        <div class="input-group">
+                            <label>Username</label>
+                            <input type="text" id="register-username" required />
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" id="register-password" required />
+                        </div>
+                        <button type="submit" class="primary-btn">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <i data-lucide="book-open" class="text-gold"></i>
+                    <span>Asbon Reading Book</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" onclick="navigate('home')">Home</a>
+                    <a href="#" class="nav-link" onclick="navigate('new-arrivals')">New Arrivals</a>
+                    <a href="#" class="nav-link" onclick="navigate('favorites')">Favorites</a>
+                    <a href="#" class="nav-link" onclick="navigate('read-books')">Records</a>
+                </div>
+                <div class="nav-user">
+                    <span id="user-greeting">Hello, User</span>
+                    <button class="icon-btn" onclick="logout()" title="Logout">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <main class="dashboard-content">
+                <header class="page-header">
+                    <h2 id="page-title">Home</h2>
+                    <p id="page-subtitle">Discover your next great read.</p>
+                </header>
+                <div class="books-grid" id="books-grid">
+                    <!-- Books dynamically injected here -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Reader View -->
+        <div id="reader-view" class="view">
+            <div class="reader-header">
+                <div class="reader-controls-left">
+                    <button class="icon-btn" onclick="navigate('home')">
+                        <i data-lucide="arrow-left"></i> Back
+                    </button>
+                    <h3 id="reader-title">Book Title</h3>
+                </div>
+                <div class="reader-controls-right">
+                    <button class="secondary-btn" onclick="toggleFavoriteCurrent()" id="reader-fav-btn">
+                        <i data-lucide="heart"></i> <span id="reader-fav-text">Favorite</span>
+                    </button>
+                    <button class="primary-btn" onclick="markAsRead()">
+                        <i data-lucide="check-circle"></i> Mark as Finished
+                    </button>
+                </div>
+            </div>
+            <div class="reader-content" id="reader-content">
+                <!-- iFrame for PDF injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="books.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
